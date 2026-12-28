@@ -16,7 +16,7 @@ A complete, production-ready Customer Satisfaction (CSAT) Feedback & Thank You S
 - Real-time form validation
 
 ✅ **Advanced UI/UX**
-- Smooth animations with react-native-reanimated
+- Smooth animations with the React Native Animated API
 - Button press animations
 - Screen transitions
 - Icon scale-in effects
@@ -35,14 +35,14 @@ A complete, production-ready Customer Satisfaction (CSAT) Feedback & Thank You S
 
 ## Tech Stack
 
-- **Framework**: React Native 0.73 with Expo
+- **Framework**: React Native 0.81 with Expo SDK 54
 - **Language**: TypeScript
 - **Navigation**: React Navigation (native-stack)
 - **Form Handling**: react-hook-form
 - **Validation**: Zod
 - **API**: Axios
 - **Icons**: @expo/vector-icons
-- **Animations**: react-native-reanimated
+- **Animations**: React Native Animated API
 
 ## Project Structure
 
