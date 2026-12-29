@@ -12,16 +12,17 @@ export const COLORS = {
   },
   
   // UI colors
-  primary: '#007AFF',
+  primary: '#0066D6',
   success: '#00b359',
   warning: '#FFA500',
-  error: '#ff5757',
+  warningText: '#8F5200', // Orange dark enough to read on white
+  error: '#D32F2F',
   neutral: '#8E8E93',
   
   // Text colors
   text: {
     primary: '#000000',
-    secondary: '#8E8E93',
+    secondary: '#636368',
     disabled: '#C7C7CC',
     white: '#FFFFFF',
   },

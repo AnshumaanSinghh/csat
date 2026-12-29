@@ -58,9 +58,10 @@ const TagChip: React.FC<TagChipProps> = ({
         disabled && styles.chipDisabled,
       ]}
       accessible={true}
-      accessibilityRole={'button' as AccessibilityRole}
-      accessibilityLabel={`${label} tag. ${isSelected ? 'Selected' : 'Not selected'}`}
-      accessibilityState={{ selected: isSelected, disabled }}
+      accessibilityRole={'checkbox' as AccessibilityRole}
+      accessibilityLabel={`${label} tag`}
+      aria-checked={isSelected}
+      accessibilityState={{ checked: isSelected, disabled }}
     >
       <Text
         style={[
@@ -166,7 +167,8 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background.secondary,
     borderWidth: 1.5,
     borderColor: COLORS.border.light,
-    minHeight: 36, // Accessibility touch target
+    minHeight: 44, // Accessibility touch target
+    justifyContent: 'center',
   },
   chipSelected: {
     backgroundColor: COLORS.primary,

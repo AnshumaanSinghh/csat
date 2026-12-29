@@ -1,6 +1,6 @@
 # CSAT Feedback System - React Native
 
-A complete, production-ready Customer Satisfaction (CSAT) Feedback & Thank You System built with React Native, TypeScript, and Expo.
+A Customer Satisfaction (CSAT) Feedback & Thank You System built with React Native, TypeScript, and Expo.
 
 ## Features
 
@@ -29,7 +29,7 @@ A complete, production-ready Customer Satisfaction (CSAT) Feedback & Thank You S
 
 ✅ **API Integration**
 - Axios-based API client
-- Mock API fallback for development
+- Mock API until a server is configured
 - Proper error handling
 - Request/response interceptors
 
@@ -102,13 +102,14 @@ CSAT FEEDBACK/
 
 ### API Configuration
 
-Update the API base URL in `src/api/config.ts`:
+Set `EXPO_PUBLIC_API_URL` (for example in `.env.local`), or change the placeholder in `src/api/config.ts`, along with the campaign ID and support address:
 
 ```typescript
 const API_CONFIG = {
-  baseURL: 'https://your-api-url.com',
+  baseURL: process.env.EXPO_PUBLIC_API_URL || PLACEHOLDER_URL,
   timeout: 10000,
   campaignId: 123, // Your campaign ID
+  supportEmail: 'support@example.com', // Your support address
 };
 ```
 
@@ -145,7 +146,7 @@ export const VALIDATION = {
   - Poor customer service
   - Late delivery
   - Product quality issues
-- **Required**: When visible
+- **Required**: When visible. If the rating is raised above 3, the reason is not sent
 
 ### Additional Comments
 - **Optional** field
@@ -183,7 +184,7 @@ export const VALIDATION = {
 }
 ```
 
-**Mock API**: The app includes a mock API fallback that simulates network delays and responses for development without a backend.
+**Mock API**: Until a server is configured, the app simulates a successful response and sends nothing.
 
 ### Thank You Screen
 
@@ -201,10 +202,8 @@ export const VALIDATION = {
 ## Accessibility
 
 - ✅ Screen reader support with proper labels
-- ✅ Keyboard navigation compatible
-- ✅ Visible focus states
-- ✅ WCAG AA color contrast compliance
-- ✅ Minimum 48px touch targets
+- ✅ Text colours with at least 4.5:1 contrast on their backgrounds
+- ✅ Buttons, options and tags at least 44px tall
 - ✅ Proper accessibility roles and hints
 
 ## Animations
@@ -227,9 +226,10 @@ export const VALIDATION = {
 ## Development Notes
 
 ### Mock API
-The app automatically falls back to mock responses if the API is unavailable. To force real API calls, ensure your backend is running and configured correctly.
+Responses are mocked only while the placeholder URL is in place. With a real server configured, a failed request shows an error and keeps the form filled in, so no feedback is lost silently.
 
 ### Testing
+- `npm test` runs the validation and API tests, `npm run typecheck` checks the types
 - Test on both iOS and Android
 - Verify keyboard behavior on different screen sizes
 - Test accessibility with screen readers
@@ -244,7 +244,3 @@ The app automatically falls back to mock responses if the API is unavailable. To
 ## License
 
 MIT
-
-## Support
-
-For issues or questions, contact support@example.com

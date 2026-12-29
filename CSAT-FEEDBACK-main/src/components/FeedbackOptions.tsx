@@ -60,7 +60,8 @@ const FeedbackOptionItem: React.FC<FeedbackOptionItemProps> = ({
       accessible={true}
       accessibilityRole={'radio' as AccessibilityRole}
       accessibilityLabel={option}
-      accessibilityState={{ selected: isSelected, disabled }}
+      aria-checked={isSelected}
+      accessibilityState={{ checked: isSelected, disabled }}
     >
       <View
         style={[
@@ -112,7 +113,11 @@ const FeedbackOptions: React.FC<FeedbackOptionsProps> = ({
   error,
 }) => {
   return (
-    <View style={styles.container}>
+    <View
+      style={styles.container}
+      accessibilityRole={'radiogroup' as AccessibilityRole}
+      accessibilityLabel="What went wrong?"
+    >
       {options.map((option) => (
         <FeedbackOptionItem
           key={option}

@@ -12,7 +12,7 @@ npm install
 npm start
 ```
 
-Then press `i` for iOS, `a` for Android or `w` for the web. Without a backend, the app falls back to a mock API, so you can try the whole flow straight away. To send responses to your own server, set `baseURL` in [`src/api/config.ts`](CSAT-FEEDBACK-main/src/api/config.ts).
+Then press `i` for iOS, `a` for Android or `w` for the web. Until a server is configured the app uses a mock API, so you can try the whole flow straight away. To send responses to your own server, set `EXPO_PUBLIC_API_URL`, or change the URL in [`src/api/config.ts`](CSAT-FEEDBACK-main/src/api/config.ts). `npm test` runs the validation and API tests.
 
 The full feature list, project structure and API payload are in [the app's README](CSAT-FEEDBACK-main/README.md).
 

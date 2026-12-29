@@ -13,6 +13,7 @@ export const feedbackSchema = z
         required_error: 'Please select a rating',
         invalid_type_error: 'Rating must be a number',
       })
+      .int('Rating must be a whole number')
       .min(VALIDATION.minRating, 'Rating must be at least 1')
       .max(VALIDATION.maxRating, 'Rating must be at most 5'),
 

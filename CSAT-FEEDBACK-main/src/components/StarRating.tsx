@@ -60,13 +60,15 @@ const StarRating: React.FC<StarRatingProps> = ({
    * Get accessibility label for the rating
    */
   const getAccessibilityLabel = (starIndex: number): string => {
-    return `Rate ${starIndex} out of ${VALIDATION.maxRating} stars. ${
-      starIndex === value ? 'Selected' : ''
-    }`;
+    return `${starIndex} out of ${VALIDATION.maxRating} stars`;
   };
 
   return (
-    <View style={styles.container}>
+    <View
+      style={styles.container}
+      accessibilityRole={'radiogroup' as AccessibilityRole}
+      accessibilityLabel="Rating"
+    >
       {Array.from({ length: VALIDATION.maxRating }, (_, index) => {
         const starIndex = index + 1;
         return (
@@ -74,6 +76,7 @@ const StarRating: React.FC<StarRatingProps> = ({
             key={starIndex}
             index={starIndex}
             isSelected={starIndex <= value}
+            isChecked={starIndex === value}
             color={getStarColor(starIndex)}
             onPress={() => handleStarPress(starIndex)}
             onPressIn={() => setHoverIndex(starIndex)}
@@ -91,6 +94,7 @@ const StarRating: React.FC<StarRatingProps> = ({
 interface StarProps {
   index: number;
   isSelected: boolean;
+  isChecked: boolean;
   color: string;
   onPress: () => void;
   onPressIn: () => void;
@@ -106,6 +110,7 @@ interface StarProps {
 const Star: React.FC<StarProps> = ({
   index,
   isSelected,
+  isChecked,
   color,
   onPress,
   onPressIn,
@@ -158,9 +163,10 @@ const Star: React.FC<StarProps> = ({
       style={styles.starButton}
       activeOpacity={0.8}
       accessible={true}
-      accessibilityRole={'button' as AccessibilityRole}
+      accessibilityRole={'radio' as AccessibilityRole}
       accessibilityLabel={accessibilityLabel}
-      accessibilityState={{ selected: isSelected, disabled }}
+      aria-checked={isChecked}
+      accessibilityState={{ checked: isChecked, disabled }}
     >
       <Animated.View style={{ transform: [{ scale: scaleAnim }] }}>
         <Ionicons

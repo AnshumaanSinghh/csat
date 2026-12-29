@@ -35,6 +35,8 @@ import StarRating from '../components/StarRating';
 import FeedbackOptions from '../components/FeedbackOptions';
 import TagSelector from '../components/TagSelector';
 
+const SUBMIT_ERROR = 'We could not send your feedback. Please check your connection and try again.';
+
 /**
  * FeedbackScreen Component
  * Main screen for collecting CSAT feedback
@@ -48,6 +50,7 @@ import TagSelector from '../components/TagSelector';
  */
 const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const fadeAnim = useRef(new Animated.Value(0)).current;
   const slideAnim = useRef(new Animated.Value(50)).current;
 
@@ -72,7 +75,7 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
     control,
     handleSubmit,
     watch,
-    setValue,
+    reset,
     formState: { errors, isValid },
   } = useForm<FeedbackFormValues>({
     resolver: zodResolver(feedbackSchema),
@@ -96,6 +99,7 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
   const onSubmit = async (data: FeedbackFormValues) => {
     try {
       setIsSubmitting(true);
+      setSubmitError('');
 
       // Submit feedback to API
       const response = await submitCSATFeedback({
@@ -109,11 +113,11 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
         // Navigate to ThankYou screen with rating
         navigation.replace('ThankYou', { rating: data.rating });
       } else {
-        Alert.alert('Error', 'Failed to submit feedback. Please try again.');
+        setSubmitError(SUBMIT_ERROR);
       }
     } catch (error) {
       console.error('Submit error:', error);
-      Alert.alert('Error', 'An error occurred while submitting feedback.');
+      setSubmitError(SUBMIT_ERROR);
     } finally {
       setIsSubmitting(false);
     }
@@ -123,14 +127,24 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
    * Handle close button press
    */
   const handleClose = () => {
-    Alert.alert(
-      'Discard Feedback?',
-      'Are you sure you want to close without submitting your feedback?',
-      [
-        { text: 'Cancel', style: 'cancel' },
-        { text: 'Discard', style: 'destructive', onPress: () => navigation.goBack() },
-      ]
-    );
+    // The form is the first screen here, so there may be nothing to go back to.
+    const discard = () => {
+      setSubmitError('');
+      reset();
+      if (navigation.canGoBack()) navigation.goBack();
+    };
+    const title = 'Discard feedback?';
+    const message = 'Are you sure you want to close without submitting your feedback?';
+
+    // Alert.alert does nothing on the web.
+    if (Platform.OS === 'web') {
+      if (window.confirm(`${title} ${message}`)) discard();
+      return;
+    }
+    Alert.alert(title, message, [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Discard', style: 'destructive', onPress: discard },
+    ]);
   };
 
   /**
@@ -338,6 +352,11 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
               },
             ]}
           >
+            {submitError !== '' && (
+              <Text style={styles.submitError} accessibilityRole="alert" accessibilityLiveRegion="polite">
+                {submitError}
+              </Text>
+            )}
             <Button
               title="Submit Feedback"
               onPress={handleSubmit(onSubmit)}
@@ -444,13 +463,19 @@ const styles = StyleSheet.create({
     color: COLORS.text.secondary,
   },
   characterCountWarning: {
-    color: COLORS.warning,
+    color: COLORS.warningText,
     fontWeight: TYPOGRAPHY.fontWeight.medium,
   },
   errorText: {
     marginTop: SPACING.xs,
     fontSize: TYPOGRAPHY.fontSize.sm,
     color: COLORS.error,
+  },
+  submitError: {
+    marginBottom: SPACING.md,
+    fontSize: TYPOGRAPHY.fontSize.sm,
+    color: COLORS.error,
+    textAlign: 'center',
   },
   submitSection: {
     marginTop: SPACING.md,

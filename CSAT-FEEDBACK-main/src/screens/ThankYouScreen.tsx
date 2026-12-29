@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Linking, Animated } from 'react-native';
+import { Alert, View, Text, StyleSheet, Linking, Animated } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -12,6 +12,7 @@ import {
   VALIDATION,
 } from '../utils/constants';
 import Button from '../components/Button';
+import API_CONFIG from '../api/config';
 
 /**
  * ThankYouScreen Component
@@ -53,31 +54,32 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ navigation, route }) =>
     }).start();
 
     // Subtle rotation for high ratings
-    if (isHighRating) {
-      Animated.loop(
-        Animated.sequence([
-          Animated.timing(rotateAnim, {
-            toValue: 1,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-          Animated.timing(rotateAnim, {
-            toValue: -1,
-            duration: 2000,
-            useNativeDriver: true,
-          }),
-        ])
-      ).start();
-    }
+    if (!isHighRating) return undefined;
+    const wobble = Animated.loop(
+      Animated.sequence([
+        Animated.timing(rotateAnim, {
+          toValue: 1,
+          duration: 2000,
+          useNativeDriver: true,
+        }),
+        Animated.timing(rotateAnim, {
+          toValue: -1,
+          duration: 2000,
+          useNativeDriver: true,
+        }),
+      ])
+    );
+    wobble.start();
+    return () => wobble.stop();
   }, [isHighRating]);
 
   /**
    * Handle done button press
    */
   const handleDone = () => {
-    // Navigate back or close the feedback flow
-    // In a real app, this might navigate to home or close a modal
-    navigation.popToTop();
+    // This screen replaced the form, so there is nothing to pop back to: start a new form.
+    // Inside a larger app, navigate home or close the modal here instead.
+    navigation.replace('Feedback');
   };
 
   /**
@@ -85,13 +87,12 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ navigation, route }) =>
    */
   const handleContactSupport = () => {
     // Open email or support page
-    const supportEmail = 'support@example.com';
     const subject = 'Feedback Follow-up';
     const body = `I recently provided feedback with a rating of ${rating} and would like to discuss further.`;
     
     Linking.openURL(
-      `mailto:${supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    );
+      `mailto:${API_CONFIG.supportEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    ).catch(() => Alert.alert('No email app found', `Write to us at ${API_CONFIG.supportEmail}.`));
   };
 
   return (
@@ -214,7 +215,7 @@ const ThankYouScreen: React.FC<ThankYouScreenProps> = ({ navigation, route }) =>
             onPress={handleDone}
             variant="primary"
             accessibilityLabel="Done"
-            accessibilityHint="Closes the feedback screen"
+            accessibilityHint="Returns to a new feedback form"
           />
         </Animated.View>
       </View>
