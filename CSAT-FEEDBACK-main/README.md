@@ -35,7 +35,7 @@ A Customer Satisfaction (CSAT) Feedback & Thank You System built with React Nati
 
 ## Tech Stack
 
-- **Framework**: React Native 0.81 with Expo SDK 54
+- **Framework**: React Native 0.88 with Expo SDK 58
 - **Language**: TypeScript
 - **Navigation**: React Navigation (native-stack)
 - **Form Handling**: react-hook-form
@@ -52,7 +52,6 @@ CSAT FEEDBACK/
 ├── package.json                         # Dependencies and scripts
 ├── tsconfig.json                        # TypeScript configuration
 ├── app.json                             # Expo configuration
-├── babel.config.js                      # Babel configuration
 │
 └── src/
     ├── types/
@@ -80,6 +79,8 @@ CSAT FEEDBACK/
 ```
 
 ## Installation
+
+Requires Node.js 22.13+ (22.x), 24.3+ (24.x) or 26+.
 
 1. **Install dependencies**:
    ```bash

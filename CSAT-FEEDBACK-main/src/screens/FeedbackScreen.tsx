@@ -18,7 +18,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { Ionicons } from '@expo/vector-icons';
 
 import { FeedbackScreenProps, FeedbackOption } from '../types';
-import { feedbackSchema, FeedbackFormValues } from '../validation/feedbackSchema';
+import { feedbackSchema, FeedbackFormInput, FeedbackFormValues } from '../validation/feedbackSchema';
 import { submitCSATFeedback } from '../api/feedbackApi';
 import {
   COLORS,
@@ -77,7 +77,7 @@ const FeedbackScreen: React.FC<FeedbackScreenProps> = ({ navigation }) => {
     watch,
     reset,
     formState: { errors, isValid },
-  } = useForm<FeedbackFormValues>({
+  } = useForm<FeedbackFormInput, unknown, FeedbackFormValues>({
     resolver: zodResolver(feedbackSchema),
     mode: 'onChange',
     defaultValues: {

@@ -10,8 +10,8 @@ export const feedbackSchema = z
     // Rating is required and must be between 1-5
     rating: z
       .number({
-        required_error: 'Please select a rating',
-        invalid_type_error: 'Rating must be a number',
+        error: (issue) =>
+          issue.input === undefined ? 'Please select a rating' : 'Rating must be a number',
       })
       .int('Rating must be a whole number')
       .min(VALIDATION.minRating, 'Rating must be at least 1')
@@ -45,7 +45,7 @@ export const feedbackSchema = z
     // Custom validation: feedbackOption is required when rating ≤ 3
     if (data.rating <= VALIDATION.lowRatingThreshold && !data.feedbackOption) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'Please select a feedback option for ratings of 3 or below',
         path: ['feedbackOption'],
       });
@@ -53,6 +53,8 @@ export const feedbackSchema = z
   });
 
 /**
- * TypeScript type inferred from the Zod schema
+ * TypeScript types inferred from the Zod schema: what the form holds while it is
+ * being filled in, and what validation returns (with the defaults applied)
  */
+export type FeedbackFormInput = z.input<typeof feedbackSchema>;
 export type FeedbackFormValues = z.infer<typeof feedbackSchema>;

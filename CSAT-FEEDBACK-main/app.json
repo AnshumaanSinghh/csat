@@ -5,9 +5,6 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
-    "splash": {
-      "backgroundColor": "#ffffff"
-    },
     "assetBundlePatterns": ["**/*"],
     "ios": {
       "supportsTablet": true,
@@ -15,6 +12,7 @@
     },
     "android": {
       "package": "com.csatfeedback.app"
-    }
+    },
+    "plugins": ["expo-font", "expo-status-bar"]
   }
 }

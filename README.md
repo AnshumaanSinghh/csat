@@ -1,6 +1,6 @@
 # CSAT Feedback
 
-A customer satisfaction (CSAT) feedback app for iOS, Android and the web, built with React Native, Expo SDK 54 and TypeScript.
+A customer satisfaction (CSAT) feedback app for iOS, Android and the web, built with React Native, Expo SDK 58 and TypeScript.
 
 A customer rates their experience from 1 to 5 stars. A low rating (3 or below) asks what went wrong, and the thank-you screen changes with the rating: a celebration for a good rating, an apology and a "Contact support" button for a bad one. Optional comments (up to 500 characters) and up to three tags round out the response, and every field is validated with Zod before it is sent.
 
@@ -18,7 +18,7 @@ The full feature list, project structure and API payload are in [the app's READM
 
 ## Stack
 
-React Native 0.81 · Expo SDK 54 · TypeScript · React Navigation · react-hook-form · Zod · Axios
+React Native 0.88 · Expo SDK 58 · TypeScript · React Navigation · react-hook-form · Zod · Axios
 
 ## License
 
